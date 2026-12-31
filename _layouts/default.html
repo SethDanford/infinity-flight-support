@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>Infinity Flight · {{ page.title }}</title>
+  <style>
+    :root { color-scheme: dark; font: 112.5%/1.62 system-ui, sans-serif; background: #080f20; color: #cfddf4; }
+    body { margin: auto; max-width: 41rem; padding: 0 6vw 1.5rem; }
+    header, nav, footer, .brand { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    header, footer { padding: 1.1rem 0; justify-content: space-between; font-size: .9rem; }
+    header { border-bottom: 1px solid #283951; }
+    .brand { gap: .6rem; color: white; letter-spacing: .04em; text-transform: uppercase; font-style: italic; font-weight: 850; }
+    nav a { padding: .45em 0; text-decoration: none; }
+    [aria-current] { color: white; box-shadow: inset 0 -2px #ff599c; }
+    main { padding: clamp(1.6rem, 6vw, 3rem) 0 2rem; }
+    main > p:first-of-type { color: #83f8de; font-weight: 550; }
+    h1, h2, strong { color: #f9fbff; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.6rem); }
+    h2 { margin: 1.8em 0 .65em; font-size: 1.35rem; }
+    p { margin: .75em 0; }
+    a { color: #76deff; text-underline-offset: .22em; overflow-wrap: anywhere; }
+    a:hover, a:focus-visible { color: #fff; text-decoration: underline; }
+    a:focus-visible { outline: 2px solid #ff599c; outline-offset: 4px; }
+    footer { border-top: 1px solid #283951; color: #a3b5cf; }
+    @media(max-width: 34rem) { :root { font-size: 105%; } header { gap: .5rem; } nav { width: 100%; } }
+    @media print { :root, main > p:first-of-type, h1, h2, strong, a { color: black; background: white; } header { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" width="45" height="42" viewBox="0 0 48 46" fill="none">
+        <path d="M5 23v19m38-19v19" stroke="#ff599c" stroke-width="3"/>
+        <path d="M24 1l5 13 16 8v6l-17-4-1 8 5 5h-6l-2-2-2 2h-6l5-5-1-8-17 4v-6l16-8z" fill="#72e0ff"/>
+        <path d="M24 8l3 11-3 6-3-6z" fill="#0c1730"/>
+      </svg>
+      Infinity Flight
+    </div>
+    <nav aria-label="Help">
+      <a href="SUPPORT.html"{% if page.title == "Support" %} aria-current="page"{% endif %}>Support</a>
+      <a href="PRIVACY_POLICY.html"{% if page.title == "Privacy Policy" %} aria-current="page"{% endif %}>Privacy Policy</a>
+    </nav>
+  </header>
+  <main>
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+  </main>
+  <footer><span>Infinity Flight · Seth Danford</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
